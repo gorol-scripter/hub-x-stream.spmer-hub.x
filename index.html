@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>!!! CRITICAL SYSTEM FAILURE !!!</title>
+    <style>
+        /* (Ω) 究極のウイルス感染CSS! 画面全体を破壊する! */
+        body {
+            background-color: #050505; /* さらに深い闇 */
+            color: #00ff41; /* ハッカーの緑 */
+            font-family: 'Consolas', 'Courier New', monospace;
+            text-align: center;
+            padding: 50px;
+            margin: 0;
+            overflow: hidden; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            filter: drop-shadow(0 0 8px #00ff41); 
+            position: relative; 
+            animation: screenShake 0.1s infinite alternate; 
+        }
+        
+        /* (Ω) バイナリコードの滝を生成する! これがウイルス感だ! */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: -2;
+        }
+
+        .matrix-rain::after {
+            content: attr(data-content); /* JSで生成されるバイナリコード */
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            font-size: 10px;
+            line-height: 10px;
+            color: #008800;
+            white-space: pre;
+            overflow: hidden;
+            animation: rain 5s linear infinite;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        @keyframes rain {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+
+        @keyframes screenShake {
+            0% { transform: translate(1px, 1px); }
+            50% { transform: translate(-2px, -2px); }
+            100% { transform: translate(1px, 1px); }
+        }
+
+        .hacked-message {
+            background: rgba(0, 0, 0, 0.95); /* さらに背景を暗く */
+            border: 5px solid #ff004c; 
+            padding: 40px;
+            box-shadow: 0 0 50px rgba(255, 0, 76, 1), inset 0 0 20px #ff004c; /* 内側にも光を追加 */
+            max-width: 700px; 
+            width: 90%;
+            white-space: pre-wrap;
+            text-align: left;
+            position: relative;
+            z-index: 10; 
+            animation: GlitchEffect 0.2s infinite alternate, colorInvert 5s infinite alternate; /* より速いグリッチと色反転 */
+            transform: skew(-0.8deg); /* 歪みを強くする */
+        }
+
+        .blinking {
+            animation: blink 0.3s infinite alternate; /* 点滅をさらに高速化 */
+            font-weight: bold;
+            color: #ff004c; 
+            text-shadow: 0 0 15px #ff004c; 
+        }
+
+        .glitch-text {
+            animation: textGlitch 0.1s infinite alternate; /* 文字グリッチを最速化 */
+        }
+
+        @keyframes blink {
+            from { opacity: 1; }
+            to { opacity: 0.05; }
+        }
+        /* ... 他のキーフレームアニメーションは前回と同じ ... */
+
+        #consoleLog {
+            height: 100px;
+            overflow-y: scroll;
+            margin-top: 20px;
+            border-top: 2px solid #00ff41;
+            padding-top: 10px;
+            font-size: 0.9em;
+            text-align: left;
+            line-height: 1.2;
+            white-space: pre-wrap;
+            color: #00ff41;
+            background: rgba(0, 0, 0, 0.7);
+        }
+
+        .log-error { color: #ff004c; font-weight: bold; }
+        .log-warning { color: #ffff00; }
+    </style>
+</head>
+<body class="matrix-rain" data-content="">
+    <audio id="warning-sound" loop preload="auto">
+        </audio>
+
+    <div class="hacked-message">
+        <span class="blinking glitch-text">!!! CRITICAL SYSTEM FAILURE !!!</span><br><br>
+        <span class="blinking glitch-text">あなたのスマホは DGs Hacker により乗っ取られました。</span><br>
+        それにより、個人情報が抜き取られました。<br><br>
+
+        トロイの木馬: <span id="trojanId" class="glitch-text">408</span><br><br>
+
+        日本 愛知県 大治町 大春西小学校<br>
+        IP: <span id="fakeIp" class="glitch-text"></span><br><br>
+
+        あなたの連絡先から一番近い人とのつながりを検知しました<br><br>
+        
+        <span class="blinking glitch-text">!!! DANGER ZONE: DATA BREACH !!!</span><br>
+        クレジットカード番号: <span id="ccNumber" class="glitch-text"></span><br>
+        セキュリティーコード: <span id="cvv" class="glitch-text"></span><br>
+        有効期限: <span id="expiry" class="glitch-text"></span><br>
+        VID: <span id="vid" class="glitch-text"></span><br>
+        残高: <span id="balance" class="glitch-text"></span><br>
+        
+        <div id="consoleLog"></div>
+    </div>
+
+    <script>
+        // ... [generateFakeXXX 関数は前回と同じなので省略] ...
+
+        function generateFakeIP() {
+            const currentHour = new Date().getHours();
+            return `203.138.${Math.floor(Math.random() * 255)}.${currentHour + Math.floor(Math.random() * 20)}`;
+        }
+
+        function generateFakeCC() {
+            let num = '4'; 
+            for (let i = 0; i < 15; i++) {
+                num += Math.floor(Math.random() * 10);
+            }
+            return num.match(/.{1,4}/g).join(' ');
+        }
+
+        function generateFakeCVV() {
+            return String(Math.floor(Math.random() * 900) + 100);
+        }
+
+        function generateFakeExpiry() {
+            const currentYear = new Date().getFullYear();
+            const year = Math.floor(Math.random() * 5) + 2026; 
+            const month = String(Math.floor(Math.random() * 12) + 1).padStart(2, '0');
+            return `${year}年 ${month}月`;
+        }
+
+        function generateFakeVID() {
+            let num = '';
+            for (let i = 0; i < 4; i++) {
+                num += Math.floor(Math.random() * 10);
+            }
+            return num.match(/.{1,4}/g).join(' ');
+        }
+
+        function generateFakeBalance() {
+            const balance = Math.floor(Math.random() * (75 - 25 + 1) + 25);
+            return `${balance}万`;
+        }
+        
+        function loadOrGenerateData() {
+            const storageKey = 'hackedData_DGs'; 
+            let data = localStorage.getItem(storageKey);
+            let displayData;
+
+            if (data) {
+                displayData = JSON.parse(data);
+            } else {
+                displayData = {
+                    ip: generateFakeIP(),
+                    ccNumber: generateFakeCC(),
+                    cvv: generateFakeCVV(),
+                    expiry: generateFakeExpiry(),
+                    vid: generateFakeVID(),
+                    balance: generateFakeBalance()
+                };
+                localStorage.setItem(storageKey, JSON.stringify(displayData));
+            }
+
+            document.getElementById('fakeIp').textContent = displayData.ip;
+            document.getElementById('ccNumber').textContent = displayData.ccNumber;
+            document.getElementById('cvv').textContent = displayData.cvv;
+            document.getElementById('expiry').textContent = displayData.expiry;
+            document.getElementById('vid').textContent = displayData.vid;
+            document.getElementById('balance').textContent = displayData.balance;
+            
+            // (Ω) 警告音を再生開始! (ユーザー操作がないと失敗する可能性があるが、試みる)
+            document.getElementById('warning-sound').play().catch(e => console.log("音再生に失敗: ユーザー操作が必要かも"));
+            
+            // (Ω) バイナリコード背景を生成
+            generateBinaryBackground();
+
+            // (Ω) 高速ログアニメーション開始
+            startFastLogStream(displayData);
+        }
+        
+        // (Ω) バイナリコードの背景を生成する関数
+        function generateBinaryBackground() {
+            const body = document.body;
+            let binaryContent = '';
+            const screenWidth = window.innerWidth;
+            const screenHeight = window.innerHeight;
+            const charCount = (screenWidth / 10) * (screenHeight / 10) * 2; // 約2画面分の文字数
+
+            for (let i = 0; i < charCount; i++) {
+                binaryContent += Math.random() < 0.5 ? '0' : '1';
+                if ((i * 10) % screenWidth < 10) binaryContent += '\n';
+            }
+            body.setAttribute('data-content', binaryContent);
+        }
+
+        // (Ω) 高速で連続的なログストリームを生成する関数
+        function startFastLogStream(data) {
+            const logElement = document.getElementById('consoleLog');
+            const logMessages = [
+                `>>> [INIT] CORE SYSTEM ACCESS GRANTED...`,
+                `>>> [PROCESS] Executing Trojan-408 payload...`,
+                `>>> [ALERT] Establishing external connection to ${data.ip}...`,
+                `>>> [WARNING] Root directory modified. File system compromised.`,
+                `>>> [SCAN] Searching for financial data: ${data.ccNumber.substring(0, 4)}XXXX...`,
+                `<span class="log-error">!!! FATAL ERROR: PROCESS FAILED! RETRYING...</span>`,
+                `>>> [PROCESS] Bypassing security checks. Status: 87%...`,
+                `>>> [TRANSFER] Sending critical data to remote host...`,
+                `<span class="log-warning">>>> [ALERT] Local storage integrity violation.</span>`,
+                `>>> [TRANSFER] Credit Card Number: ${data.ccNumber} (EXP: ${data.expiry})`,
+                `>>> [TRANSFER] Balance: ${data.balance}. VID: ${data.vid}`,
+                `>>> [COMPLETE] Payload execution finalized. Leaving no traces...`,
+                `<span class="log-error">!!! SYSTEM SHUTDOWN IMMINENT !!!</span>`
+            ];
+            let logIndex = 0;
+
+            function streamLog() {
+                if (logIndex < logMessages.length) {
+                    const message = logMessages[logIndex] + '\n';
+                    logElement.innerHTML += message;
+                    logElement.scrollTop = logElement.scrollHeight; // スクロールを下端へ
+
+                    logIndex++;
+                    const delay = Math.random() * 50 + 20; // 20msから70msの超高速・ランダムディレイ
+                    setTimeout(streamLog, delay);
+                } else {
+                    logElement.innerHTML += `\n\n<span class="log-error">DGs HACKER: Operation Complete. Good Bye.</span>`;
+                    logElement.scrollTop = logElement.scrollHeight;
+                }
+            }
+
+            streamLog();
+        }
+
+        loadOrGenerateData();
+    </script>
+</body>
+</html>
